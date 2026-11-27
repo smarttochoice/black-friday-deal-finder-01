@@ -1,0 +1,161 @@
+/* FridayLens — a dark, high-contrast deal board. System fonts only, no webfont
+   loads, no images: everything on the page is text and CSS, so the first load
+   is tiny and the page works with no network request at all. */
+
+:root {
+  --bg: #14100c;
+  --panel: #1e1813;
+  --panel-2: #262019;
+  --line: #3a3128;
+  --ink: #f5efe6;
+  --muted: #b8ab99;
+  --amber: #ffb224;
+  --amber-ink: #1a1206;
+  --green: #3ddc84;
+  --green-bg: #0f2b1d;
+  --red: #ff6b5e;
+  --chip: #2c251d;
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.45;
+}
+
+a { color: var(--amber); }
+a:hover { text-decoration: underline; }
+
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 18px; }
+
+/* ---- header ---- */
+.top { background: #0d0a08; border-bottom: 1px solid var(--line); }
+.top-in {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px;
+  padding-top: 16px; padding-bottom: 14px;
+}
+.brand { display: flex; align-items: baseline; gap: 8px; text-decoration: none; color: var(--ink); }
+.brand:hover { text-decoration: none; }
+.mark { color: var(--amber); font-size: 26px; line-height: 1; }
+.brand-name { font-size: 26px; font-weight: 800; letter-spacing: -0.5px; }
+.brand-tag {
+  font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--amber-ink); background: var(--amber); border-radius: 999px; padding: 3px 9px;
+}
+.top-note { margin: 0; color: var(--muted); font-size: 14px; }
+.top-note strong { color: var(--ink); }
+
+/* ---- stats ---- */
+.stats {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+  margin: 18px 0 6px;
+}
+.stat {
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 12px 14px;
+}
+.stat b { display: block; font-size: 26px; line-height: 1.1; color: var(--amber); }
+.stat span { font-size: 13px; color: var(--muted); }
+
+/* ---- controls ---- */
+.controls {
+  position: sticky; top: 0; z-index: 5;
+  background: var(--bg); padding: 12px 0; margin: 8px 0 4px;
+  border-bottom: 1px solid var(--line);
+}
+.search {
+  width: 100%; padding: 12px 14px; font-size: 16px; border-radius: 10px;
+  border: 1px solid var(--line); background: var(--panel); color: var(--ink);
+}
+.search::placeholder { color: var(--muted); }
+.search:focus { outline: 2px solid var(--amber); outline-offset: 1px; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; align-items: center; }
+.chip {
+  border: 1px solid var(--line); background: var(--chip); color: var(--ink);
+  border-radius: 999px; padding: 6px 12px; font-size: 13px; cursor: pointer;
+}
+.chip[aria-pressed="true"] { background: var(--amber); color: var(--amber-ink); border-color: var(--amber); font-weight: 700; }
+select {
+  border: 1px solid var(--line); background: var(--chip); color: var(--ink);
+  border-radius: 999px; padding: 7px 10px; font-size: 13px;
+}
+.count { margin-left: auto; color: var(--muted); font-size: 13px; }
+
+/* ---- deal grid ---- */
+.grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 14px; margin: 16px 0 24px; padding: 0; list-style: none;
+}
+.card {
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 16px; display: flex; flex-direction: column; gap: 8px;
+}
+.card:hover { border-color: var(--amber); }
+.card-top { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; }
+.store {
+  font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--amber);
+}
+.cat { font-size: 12px; color: var(--muted); }
+.card h2 { margin: 0; font-size: 18px; line-height: 1.3; }
+.card h2 a { color: var(--ink); text-decoration: none; }
+.card h2 a:hover { color: var(--amber); }
+.price-line { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.price { font-size: 30px; font-weight: 800; letter-spacing: -0.5px; }
+.was { color: var(--muted); text-decoration: line-through; font-size: 16px; }
+.off {
+  background: var(--green-bg); color: var(--green); font-weight: 800;
+  border-radius: 6px; padding: 2px 7px; font-size: 14px;
+}
+.verdict { font-size: 13px; font-weight: 700; }
+.v-new-low { color: var(--green); }
+.v-strong { color: var(--amber); }
+.v-routine { color: var(--muted); }
+.evidence { margin: 0; font-size: 14px; color: var(--muted); }
+.checked { margin: 0; font-size: 12px; color: var(--muted); }
+.go {
+  margin-top: auto; display: inline-block; text-align: center; font-weight: 700;
+  background: var(--amber); color: var(--amber-ink); border-radius: 10px;
+  padding: 10px 14px; text-decoration: none;
+}
+.go:hover { text-decoration: none; filter: brightness(1.08); }
+.empty { padding: 40px 0; text-align: center; color: var(--muted); }
+.empty button {
+  margin-top: 10px; background: var(--amber); color: var(--amber-ink); border: 0;
+  border-radius: 999px; padding: 9px 16px; font-weight: 700; cursor: pointer;
+}
+
+/* ---- detail page ---- */
+.back { display: inline-block; margin: 18px 0 0; font-size: 14px; }
+.detail {
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 22px; margin: 14px 0 24px;
+}
+.detail h1 { margin: 6px 0 4px; font-size: 28px; line-height: 1.25; }
+.detail .price { font-size: 40px; }
+.detail .facts { margin: 16px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.detail .facts li { font-size: 15px; }
+.detail .facts li b { color: var(--muted); font-weight: 600; display: inline-block; min-width: 150px; }
+.detail .go { margin-top: 18px; min-width: 240px; }
+.related h2 { font-size: 20px; margin: 8px 0 12px; }
+
+/* ---- footer ---- */
+.foot { border-top: 1px solid var(--line); padding: 20px 0 34px; color: var(--muted); font-size: 14px; }
+.foot p { max-width: 860px; }
+.foot .v-new-low, .foot .v-strong, .foot .v-routine { font-weight: 700; }
+
+/* ---- phone ---- */
+@media (max-width: 640px) {
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .brand-name { font-size: 22px; }
+  .price { font-size: 26px; }
+  .detail h1 { font-size: 22px; }
+  .detail .price { font-size: 32px; }
+  .detail .facts li b { min-width: 0; display: block; }
+  .count { margin-left: 0; }
+}
